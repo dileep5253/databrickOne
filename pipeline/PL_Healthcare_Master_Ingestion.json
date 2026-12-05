@@ -124,6 +124,7 @@
 									"storeSettings": {
 										"type": "FileServerReadSettings",
 										"recursive": true,
+										"wildcardFileName": "@concat(item().file_prefix,'*.csv')",
 										"enablePartitionDiscovery": false
 									},
 									"formatSettings": {
@@ -155,7 +156,13 @@
 							"inputs": [
 								{
 									"referenceName": "DS_SRC_Healthcare_CSV",
-									"type": "DatasetReference"
+									"type": "DatasetReference",
+									"parameters": {
+										"folderPath": {
+											"value": "@item().source_folder",
+											"type": "Expression"
+										}
+									}
 								}
 							],
 							"outputs": [
