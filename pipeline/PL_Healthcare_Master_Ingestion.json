@@ -177,6 +177,48 @@
 									}
 								}
 							]
+						},
+						{
+							"name": "GetMetadata_Discover_Source_Files",
+							"type": "GetMetadata",
+							"dependsOn": [
+								{
+									"activity": "Copy_Healthcare_Dataset_To_Landing",
+									"dependencyConditions": [
+										"Succeeded"
+									]
+								}
+							],
+							"policy": {
+								"timeout": "0.12:00:00",
+								"retry": 0,
+								"retryIntervalInSeconds": 30,
+								"secureOutput": false,
+								"secureInput": false
+							},
+							"userProperties": [],
+							"typeProperties": {
+								"dataset": {
+									"referenceName": "DS_SRC_Healthcare_CSV",
+									"type": "DatasetReference",
+									"parameters": {
+										"folderPath": {
+											"value": "@item().source_folder",
+											"type": "Expression"
+										}
+									}
+								},
+								"fieldList": [
+									"childItems"
+								],
+								"storeSettings": {
+									"type": "FileServerReadSettings",
+									"enablePartitionDiscovery": false
+								},
+								"formatSettings": {
+									"type": "DelimitedTextReadSettings"
+								}
+							}
 						}
 					]
 				}
