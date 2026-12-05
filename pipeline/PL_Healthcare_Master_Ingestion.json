@@ -18,7 +18,7 @@
 					"source": {
 						"type": "JsonSource",
 						"storeSettings": {
-							"type": "AzureBlobFSReadSettings",
+							"type": "FileServerReadSettings",
 							"recursive": true,
 							"enablePartitionDiscovery": false
 						},
@@ -39,7 +39,7 @@
 				},
 				"inputs": [
 					{
-						"referenceName": "DS_SINK_Healthcare_Metadata_JSON",
+						"referenceName": "DS_SRC_Healthcare_Metadata_JSON",
 						"type": "DatasetReference"
 					}
 				],
