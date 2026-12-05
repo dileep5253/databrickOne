@@ -86,6 +86,26 @@
 						"type": "DatasetReference"
 					}
 				}
+			},
+			{
+				"name": "ForEach_Healthcare_Datasets",
+				"type": "ForEach",
+				"dependsOn": [
+					{
+						"activity": "Lookup_Healthcare_Metadata",
+						"dependencyConditions": [
+							"Succeeded"
+						]
+					}
+				],
+				"userProperties": [],
+				"typeProperties": {
+					"items": {
+						"value": "@activity('Lookup_Healthcare_Metadata').output.firstRow.datasets",
+						"type": "Expression"
+					},
+					"isSequential": true
+				}
 			}
 		],
 		"annotations": []
