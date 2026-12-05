@@ -1,0 +1,6 @@
+{
+	"name": "SHIROnPremHealthcare",
+	"properties": {
+		"type": "SelfHosted"
+	}
+}

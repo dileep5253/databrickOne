@@ -1,0 +1,11 @@
+{
+	"name": "LS_ADLSGen2_Healthcare",
+	"type": "Microsoft.DataFactory/factories/linkedservices",
+	"properties": {
+		"annotations": [],
+		"type": "AzureBlobFS",
+		"typeProperties": {
+			"url": "https://storageacctfrusecase.dfs.core.windows.net/"
+		}
+	}
+}
