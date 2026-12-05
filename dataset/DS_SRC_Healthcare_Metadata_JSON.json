@@ -1,0 +1,46 @@
+{
+	"name": "DS_SRC_Healthcare_Metadata_JSON",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "LS_OnPrem_Healthcare_FileSystem",
+			"type": "LinkedServiceReference"
+		},
+		"annotations": [],
+		"type": "Json",
+		"typeProperties": {
+			"location": {
+				"type": "FileServerLocation",
+				"fileName": "healthcare_ingestion_config.json",
+				"folderPath": "Metadata"
+			}
+		},
+		"schema": {
+			"type": "object",
+			"properties": {
+				"datasets": {
+					"type": "array",
+					"items": {
+						"type": "object",
+						"properties": {
+							"dataset_name": {
+								"type": "string"
+							},
+							"source_folder": {
+								"type": "string"
+							},
+							"file_prefix": {
+								"type": "string"
+							},
+							"destination_folder": {
+								"type": "string"
+							},
+							"enabled": {
+								"type": "boolean"
+							}
+						}
+					}
+				}
+			}
+		}
+	}
+}
