@@ -1,0 +1,20 @@
+{
+	"name": "DS_SINK_Healthcare_Metadata_JSON",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "LS_ADLSGen2_Healthcare",
+			"type": "LinkedServiceReference"
+		},
+		"annotations": [],
+		"type": "Json",
+		"typeProperties": {
+			"location": {
+				"type": "AzureBlobFSLocation",
+				"fileName": "healthcare_ingestion_config.json",
+				"folderPath": "Metadata",
+				"fileSystem": "landing"
+			}
+		},
+		"schema": {}
+	}
+}
