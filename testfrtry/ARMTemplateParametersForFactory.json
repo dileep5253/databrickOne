@@ -1,0 +1,21 @@
+{
+	"$schema": "https://schema.management.azure.com/schemas/2015-01-01/deploymentParameters.json#",
+	"contentVersion": "1.0.0.0",
+	"parameters": {
+		"factoryName": {
+			"value": "testfrtry"
+		},
+		"LS_ADLSGen2_Healthcare_properties_typeProperties_url": {
+			"value": "https://storageacctfrusecase.dfs.core.windows.net/"
+		},
+		"LS_AzureKeyVault_Healthcare_properties_typeProperties_baseUrl": {
+			"value": "https://kv-hc-onprem-5612.vault.azure.net/"
+		},
+		"LS_OnPrem_Healthcare_FileSystem_properties_typeProperties_host": {
+			"value": "\\\\172.16.0.4\\HealthcareSource"
+		},
+		"LS_OnPrem_Healthcare_FileSystem_properties_typeProperties_userId": {
+			"value": "onpremproject\\kasi1234"
+		}
+	}
+}
