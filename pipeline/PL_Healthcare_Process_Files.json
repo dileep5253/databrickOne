@@ -1,0 +1,32 @@
+{
+	"name": "PL_Healthcare_Process_Files",
+	"properties": {
+		"activities": [
+			{
+				"name": "ForEach_Individual_Files",
+				"type": "ForEach",
+				"dependsOn": [],
+				"userProperties": [],
+				"typeProperties": {
+					"items": {
+						"value": "@pipeline().parameters.fileList",
+						"type": "Expression"
+					},
+					"isSequential": true
+				}
+			}
+		],
+		"parameters": {
+			"fileList": {
+				"type": "array"
+			},
+			"sourceFolder": {
+				"type": "string"
+			},
+			"destinationFolder": {
+				"type": "string"
+			}
+		},
+		"annotations": []
+	}
+}

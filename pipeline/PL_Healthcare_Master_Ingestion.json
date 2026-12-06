@@ -124,7 +124,10 @@
 									"storeSettings": {
 										"type": "FileServerReadSettings",
 										"recursive": true,
-										"wildcardFileName": "@concat(item().file_prefix,'*.csv')",
+										"wildcardFileName": {
+											"value": "@concat(item().file_prefix,'*.csv')",
+											"type": "Expression"
+										},
 										"enablePartitionDiscovery": false
 									},
 									"formatSettings": {
@@ -181,14 +184,7 @@
 						{
 							"name": "GetMetadata_Discover_Source_Files",
 							"type": "GetMetadata",
-							"dependsOn": [
-								{
-									"activity": "Copy_Healthcare_Dataset_To_Landing",
-									"dependencyConditions": [
-										"Succeeded"
-									]
-								}
-							],
+							"dependsOn": [],
 							"policy": {
 								"timeout": "0.12:00:00",
 								"retry": 0,
@@ -213,10 +209,48 @@
 								],
 								"storeSettings": {
 									"type": "FileServerReadSettings",
+									"recursive": true,
 									"enablePartitionDiscovery": false
 								},
 								"formatSettings": {
 									"type": "DelimitedTextReadSettings"
+								}
+							}
+						},
+						{
+							"name": "Execute_PL_Healthcare_Process_Files",
+							"type": "ExecutePipeline",
+							"dependsOn": [
+								{
+									"activity": "GetMetadata_Discover_Source_Files",
+									"dependencyConditions": [
+										"Succeeded"
+									]
+								}
+							],
+							"policy": {
+								"secureInput": false
+							},
+							"userProperties": [],
+							"typeProperties": {
+								"pipeline": {
+									"referenceName": "PL_Healthcare_Process_Files",
+									"type": "PipelineReference"
+								},
+								"waitOnCompletion": true,
+								"parameters": {
+									"fileList": {
+										"value": "@activity('GetMetadata_Discover_Source_Files').output.childItems",
+										"type": "Expression"
+									},
+									"sourceFolder": {
+										"value": "@item().source_folder",
+										"type": "Expression"
+									},
+									"destinationFolder": {
+										"value": "@item().destination_folder",
+										"type": "Expression"
+									}
 								}
 							}
 						}
