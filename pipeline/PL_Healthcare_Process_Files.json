@@ -77,7 +77,8 @@
 									"referenceName": "DS_SINK_Healthcare_CSV",
 									"type": "DatasetReference",
 									"parameters": {
-										"folderPath": "@pipeline().parameters.destinationFolder"
+										"folderPath": "@pipeline().parameters.destinationFolder",
+										"fileName": "@dataset().fileName"
 									}
 								}
 							]
