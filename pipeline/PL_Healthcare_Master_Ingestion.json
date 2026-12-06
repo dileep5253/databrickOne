@@ -109,7 +109,14 @@
 						{
 							"name": "Copy_Healthcare_Dataset_To_Landing",
 							"type": "Copy",
-							"dependsOn": [],
+							"dependsOn": [
+								{
+									"activity": "GetMetadata_Discover_Source_Files",
+									"dependencyConditions": [
+										"Succeeded"
+									]
+								}
+							],
 							"policy": {
 								"timeout": "0.12:00:00",
 								"retry": 0,
@@ -204,9 +211,7 @@
 										}
 									}
 								},
-								"fieldList": [
-									"childItems"
-								],
+								"fieldList": [],
 								"storeSettings": {
 									"type": "FileServerReadSettings",
 									"recursive": true,
@@ -214,43 +219,6 @@
 								},
 								"formatSettings": {
 									"type": "DelimitedTextReadSettings"
-								}
-							}
-						},
-						{
-							"name": "Execute_PL_Healthcare_Process_Files",
-							"type": "ExecutePipeline",
-							"dependsOn": [
-								{
-									"activity": "GetMetadata_Discover_Source_Files",
-									"dependencyConditions": [
-										"Succeeded"
-									]
-								}
-							],
-							"policy": {
-								"secureInput": false
-							},
-							"userProperties": [],
-							"typeProperties": {
-								"pipeline": {
-									"referenceName": "PL_Healthcare_Process_Files",
-									"type": "PipelineReference"
-								},
-								"waitOnCompletion": true,
-								"parameters": {
-									"fileList": {
-										"value": "@activity('GetMetadata_Discover_Source_Files').output.childItems",
-										"type": "Expression"
-									},
-									"sourceFolder": {
-										"value": "@item().source_folder",
-										"type": "Expression"
-									},
-									"destinationFolder": {
-										"value": "@item().destination_folder",
-										"type": "Expression"
-									}
 								}
 							}
 						}
